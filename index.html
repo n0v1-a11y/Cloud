@@ -17,8 +17,6 @@
   --text: #eeeeee;
   --muted: #858585;
   --line: #303030;
-  --white: #ffffff;
-  --radius: 13px;
 }
 
 * { box-sizing: border-box; }
@@ -34,9 +32,7 @@ html, body {
 
 body { overflow: hidden; }
 
-button, input, textarea {
-  font: inherit;
-}
+button, input, textarea { font: inherit; }
 
 button {
   color: inherit;
@@ -58,7 +54,7 @@ button {
   display: flex;
   flex-direction: column;
   padding: 24px 15px;
-  transition: width .25s ease, min-width .25s ease, transform .25s ease;
+  transition: transform .25s ease;
   z-index: 5;
 }
 
@@ -272,13 +268,10 @@ button {
   flex-wrap: wrap;
 }
 
-.message.selected .message-actions {
-  display: flex;
-  animation: appear .15s ease;
-}
-
+.message.selected .message-actions,
 .message:hover .message-actions {
   display: flex;
+  animation: appear .15s ease;
 }
 
 .action-btn {
@@ -347,9 +340,7 @@ button {
   font-size: 14px;
 }
 
-.composer textarea::placeholder {
-  color: #777;
-}
+.composer textarea::placeholder { color: #777; }
 
 .send-btn {
   width: 34px;
@@ -415,9 +406,7 @@ button {
   line-height: 1.6;
 }
 
-.field {
-  margin-top: 24px;
-}
+.field { margin-top: 24px; }
 
 .field label {
   display: block;
@@ -457,15 +446,6 @@ button {
   font-size: 12px;
 }
 
-.secondary-btn {
-  border: 1px solid #383838;
-  background: #222;
-  color: #ddd;
-  border-radius: 9px;
-  padding: 9px 13px;
-  font-size: 12px;
-}
-
 .welcome {
   text-align: center;
   padding: min(18vh, 150px) 10px 35px;
@@ -485,32 +465,65 @@ button {
   letter-spacing: .5px;
 }
 
-.search-box {
-  width: 100%;
-  background: #1d1d1d;
-  border: 1px solid #363636;
-  border-radius: 9px;
-  padding: 11px 13px;
-  color: white;
-  outline: none;
-  margin: 15px 0;
-}
-
-.chat-title-edit {
-  width: min(300px, 45vw);
-  background: #222;
-  color: white;
-  border: 1px solid #555;
-  padding: 5px 8px;
-  border-radius: 6px;
-}
-
-.mobile-menu { display: none; }
-
 .notice {
   color: #888;
   font-size: 12px;
   margin-top: 12px;
+}
+
+.mobile-menu { display: none; }
+
+/* Chat notes panel */
+
+.notes-panel {
+  display: none;
+  position: absolute;
+  top: 70px;
+  right: 20px;
+  width: min(350px, calc(100vw - 30px));
+  background: #1b1b1b;
+  border: 1px solid #383838;
+  border-radius: 13px;
+  padding: 17px;
+  z-index: 10;
+  box-shadow: 0 15px 40px #0009;
+  animation: appear .2s ease;
+}
+
+.notes-panel.open { display: block; }
+
+.notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.notes-header span {
+  font-size: 14px;
+  color: #eee;
+}
+
+.notes-panel textarea {
+  width: 100%;
+  min-height: 190px;
+  resize: vertical;
+  background: #242424;
+  color: #eee;
+  border: 1px solid #383838;
+  border-radius: 9px;
+  padding: 12px;
+  outline: none;
+  font: 13px 'DM Sans', sans-serif;
+  line-height: 1.6;
+}
+
+.notes-panel textarea:focus { border-color: #777; }
+
+.notes-caption {
+  font-size: 11px;
+  color: #777;
+  margin-top: 8px;
 }
 
 @media (max-width: 700px) {
@@ -524,6 +537,7 @@ button {
     min-width: 270px;
     box-shadow: 15px 0 35px #0008;
   }
+
   .sidebar.open { transform: translateX(0); }
   .mobile-menu { display: inline-block; }
   .topbar { padding: 0 13px; height: 56px; }
@@ -531,12 +545,17 @@ button {
   .composer-wrap { padding-left: 12px; padding-right: 12px; }
   .message-body { max-width: 94%; }
   .message-actions { display: flex; }
+  .notes-panel {
+    top: 62px;
+    right: 10px;
+  }
 }
 </style>
 </head>
 
 <body>
 <div class="app">
+
   <aside class="sidebar" id="sidebar">
     <div class="brand">Cloud</div>
     <div class="tagline">your space</div>
@@ -544,7 +563,6 @@ button {
     <nav class="nav">
       <button class="active" data-page="chats">Chats</button>
       <button data-page="lore">Lore</button>
-      <button data-page="notes">Notes</button>
       <button data-page="settings">Settings</button>
     </nav>
 
@@ -558,12 +576,15 @@ button {
   </aside>
 
   <main class="main">
+
     <header class="topbar">
       <div class="topbar-title">
         <button class="small-btn mobile-menu" id="mobileMenu">☰</button>
         <span id="topTitle">Chats</span>
         <button class="small-btn" id="renameChat" title="Rename chat" style="display:none">Edit</button>
+        <button class="small-btn" id="openNotes" style="display:none">Notes</button>
       </div>
+
       <div class="top-actions">
         <button class="small-btn" id="searchButton">Search</button>
       </div>
@@ -577,6 +598,23 @@ button {
         <button class="send-btn" id="sendButton" aria-label="Send">↑</button>
       </div>
     </div>
+
+    <div class="notes-panel" id="notesPanel">
+      <div class="notes-header">
+        <span>Notes</span>
+        <button class="small-btn" id="closeNotes">Close</button>
+      </div>
+
+      <textarea
+        id="chatNotesField"
+        placeholder="Important details, plans, characters, current scene..."
+      ></textarea>
+
+      <div class="notes-caption">
+        Saved automatically for this chat.
+      </div>
+    </div>
+
   </main>
 </div>
 
@@ -588,10 +626,10 @@ const $ = id => document.getElementById(id);
 let chats = JSON.parse(localStorage.getItem("cloud_chats") || "[]");
 let settings = JSON.parse(localStorage.getItem("cloud_settings") || "{}");
 let lore = localStorage.getItem("cloud_lore") || "";
+
 let currentChatId = null;
 let currentPage = "chats";
 let generating = false;
-let searchMode = false;
 
 settings.personality ??= "";
 settings.rules ??= "";
@@ -612,15 +650,18 @@ function currentChat() {
 
 function nextChatNumber() {
   let max = 0;
+
   chats.forEach(c => {
     const m = (c.title || "").match(/^Chat (\d+)/);
     if (m) max = Math.max(max, Number(m[1]));
   });
+
   return max + 1;
 }
 
 function createChat(messages = [], parent = null) {
   const number = nextChatNumber();
+
   const chat = {
     id: uid(),
     title: parent ? `Chat ${number} • Branch` : `Chat ${number}`,
@@ -631,29 +672,39 @@ function createChat(messages = [], parent = null) {
     parentId: parent,
     created: Date.now()
   };
+
   chats.unshift(chat);
   currentChatId = chat.id;
+
   save();
   render();
+
   return chat;
 }
 
 function renderSidebar() {
   $("chatList").innerHTML = "";
+
   chats.forEach(chat => {
     const b = document.createElement("button");
     b.className = "chat-item" + (chat.id === currentChatId ? " active" : "");
+
     const s = document.createElement("span");
     s.textContent = chat.title;
+
     b.appendChild(s);
+
     b.onclick = () => {
       currentChatId = chat.id;
       currentPage = "chats";
+      closeNotes();
       render();
       $("sidebar").classList.remove("open");
     };
+
     $("chatList").appendChild(b);
   });
+
   document.querySelectorAll(".nav button").forEach(b => {
     b.classList.toggle("active", b.dataset.page === currentPage);
   });
@@ -661,18 +712,21 @@ function renderSidebar() {
 
 function render() {
   renderSidebar();
+
   $("topTitle").textContent = currentPage === "chats"
     ? (currentChat()?.title || "Chats")
     : currentPage[0].toUpperCase() + currentPage.slice(1);
 
-  $("renameChat").style.display =
-    currentPage === "chats" && currentChat() ? "inline-block" : "none";
+  const hasChat = currentPage === "chats" && !!currentChat();
 
+  $("renameChat").style.display = hasChat ? "inline-block" : "none";
+  $("openNotes").style.display = hasChat ? "inline-block" : "none";
   $("composerWrap").style.display = currentPage === "chats" ? "block" : "none";
+
+  if (!hasChat) closeNotes();
 
   if (currentPage === "chats") renderChat();
   if (currentPage === "lore") renderLore();
-  if (currentPage === "notes") renderNotes();
   if (currentPage === "settings") renderSettings();
 }
 
@@ -681,10 +735,11 @@ function renderChat() {
   const chat = currentChat();
 
   if (!chat) {
-    content.innerHTML = `<div class="welcome">
-      <h1>Cloud</h1>
-      <p>your space</p>
-    </div>`;
+    content.innerHTML = `
+      <div class="welcome">
+        <h1>Cloud</h1>
+        <p>your space</p>
+      </div>`;
     return;
   }
 
@@ -692,10 +747,11 @@ function renderChat() {
   const view = $("chatView");
 
   if (!chat.messages.length) {
-    view.innerHTML = `<div class="welcome">
-      <h1>Cloud</h1>
-      <p>your space</p>
-    </div>`;
+    view.innerHTML = `
+      <div class="welcome">
+        <h1>Cloud</h1>
+        <p>your space</p>
+      </div>`;
     return;
   }
 
@@ -731,14 +787,18 @@ function renderChat() {
     if (m.role === "assistant" && m.variants?.length > 1) {
       const row = document.createElement("div");
       row.className = "variant-row";
+
       const prev = document.createElement("button");
       prev.textContent = "‹";
       prev.onclick = () => switchVariant(index, -1);
+
       const label = document.createElement("span");
       label.textContent = `${(m.variantIndex || 0) + 1} / ${m.variants.length}`;
+
       const next = document.createElement("button");
       next.textContent = "›";
       next.onclick = () => switchVariant(index, 1);
+
       row.append(prev, label, next);
       wrap.appendChild(row);
     }
@@ -769,13 +829,17 @@ function renderLore() {
     <div class="page">
       <h2>Lore</h2>
       <p>Общая информация о мире, персонажах и событиях, доступная во всех чатах.</p>
+
       <div class="field">
         <label>Shared lore</label>
         <textarea id="loreField" placeholder="Описание мира, персонажи, важные факты..."></textarea>
       </div>
+
       <button class="primary-btn" id="saveLore">Save changes</button>
     </div>`;
+
   $("loreField").value = lore;
+
   $("saveLore").onclick = () => {
     lore = $("loreField").value;
     save();
@@ -783,48 +847,30 @@ function renderLore() {
   };
 }
 
-function renderNotes() {
-  const chat = currentChat();
-  $("content").innerHTML = `
-    <div class="page">
-      <h2>Notes</h2>
-      <p>Личные заметки и детали текущего сюжета. Они относятся только к выбранному чату.</p>
-      ${chat ? `
-      <div class="field">
-        <label>Chat notes</label>
-        <textarea id="notesField" placeholder="Важные детали, планы, отношения, текущая сцена..."></textarea>
-      </div>
-      <button class="primary-btn" id="saveNotes">Save changes</button>
-      ` : `<p>Сначала открой или создай чат.</p>`}
-    </div>`;
-  if (chat) {
-    $("notesField").value = chat.notes || "";
-    $("saveNotes").onclick = () => {
-      chat.notes = $("notesField").value;
-      save();
-      alert("Saved");
-    };
-  }
-}
-
 function renderSettings() {
   $("content").innerHTML = `
     <div class="page">
       <h2>Settings</h2>
       <p>Настройки поведения Cloud.</p>
+
       <div class="field">
         <label>Personality</label>
         <textarea id="personalityField" placeholder="Характер и стиль общения..."></textarea>
       </div>
+
       <div class="field">
         <label>Global rules</label>
         <textarea id="rulesField" placeholder="Правила, которые Cloud должен соблюдать..."></textarea>
       </div>
+
       <button class="primary-btn" id="saveSettings">Save changes</button>
+
       <p class="notice">История и настройки хранятся локально в этом браузере.</p>
     </div>`;
+
   $("personalityField").value = settings.personality;
   $("rulesField").value = settings.rules;
+
   $("saveSettings").onclick = () => {
     settings.personality = $("personalityField").value;
     settings.rules = $("rulesField").value;
@@ -839,24 +885,36 @@ async function sendMessage(textOverride = null) {
 
   const input = $("messageInput");
   const text = textOverride ?? input.value.trim();
+
   if (!text) return;
 
   if (!textOverride) {
-    chat.messages.push({id: uid(), role: "user", text});
+    chat.messages.push({
+      id: uid(),
+      role: "user",
+      text
+    });
+
     input.value = "";
     input.style.height = "auto";
+    localStorage.removeItem("cloud_draft");
   }
 
-  if (chat.title.startsWith("Chat ") && chat.messages.filter(m => m.role === "user").length === 1) {
+  if (
+    chat.title.startsWith("Chat ") &&
+    chat.messages.filter(m => m.role === "user").length === 1
+  ) {
     chat.title = text.slice(0, 35) || chat.title;
   }
 
   save();
+
   generating = true;
   renderChat();
 
   try {
     const result = await apiChat(chat, chat.messages);
+
     chat.messages.push({
       id: uid(),
       role: "assistant",
@@ -864,8 +922,10 @@ async function sendMessage(textOverride = null) {
       variants: [result],
       variantIndex: 0
     });
+
     save();
     await maybeSummarize(chat);
+
   } catch (e) {
     chat.messages.push({
       id: uid(),
@@ -874,6 +934,7 @@ async function sendMessage(textOverride = null) {
       variants: [],
       variantIndex: 0
     });
+
     console.error(e);
   }
 
@@ -886,11 +947,13 @@ async function apiChat(chat, messages) {
   const response = await fetch(API_URL + "/api/chat", {
     method: "POST",
     headers: {"Content-Type": "application/json"},
+
     body: JSON.stringify({
       messages: messages.map(m => ({
         role: m.role === "assistant" ? "model" : "user",
         text: m.text
       })),
+
       lore,
       rules: settings.rules,
       personality: settings.personality,
@@ -900,40 +963,57 @@ async function apiChat(chat, messages) {
   });
 
   const data = await response.json();
-  if (!response.ok) throw new Error(data.error || "API error");
+
+  if (!response.ok) {
+    throw new Error(data.error || "API error");
+  }
+
   return data.answer;
 }
 
 async function maybeSummarize(chat) {
   const count = chat.messages.length;
   const alreadySummarized = chat.summaryThrough || 0;
+
   if (count - alreadySummarized < 24) return;
 
   const cutoff = Math.max(0, count - 12);
+
   if (cutoff <= alreadySummarized) return;
 
   const older = chat.messages.slice(alreadySummarized, cutoff);
+
   const response = await fetch(API_URL + "/api/summarize", {
     method: "POST",
     headers: {"Content-Type": "application/json"},
+
     body: JSON.stringify({
       previousSummary: chat.summary,
-      messages: older.map(m => ({role: m.role, text: m.text}))
+      messages: older.map(m => ({
+        role: m.role,
+        text: m.text
+      }))
     })
   });
 
   if (!response.ok) return;
+
   const data = await response.json();
+
   chat.summary = data.summary || chat.summary;
   chat.summaryThrough = cutoff;
+
   save();
 }
 
 function deleteMessage(index) {
   const chat = currentChat();
+
   if (!confirm("Удалить это сообщение и всё после него?")) return;
+
   chat.messages = chat.messages.slice(0, index);
   resetSummary(chat);
+
   save();
   render();
 }
@@ -941,14 +1021,23 @@ function deleteMessage(index) {
 function editMessage(index) {
   const chat = currentChat();
   const old = chat.messages[index];
+
   const edited = prompt("Измени своё сообщение:", old.text);
+
   if (edited === null || !edited.trim()) return;
 
   chat.messages = chat.messages.slice(0, index);
-  chat.messages.push({id: uid(), role: "user", text: edited.trim()});
+
+  chat.messages.push({
+    id: uid(),
+    role: "user",
+    text: edited.trim()
+  });
+
   resetSummary(chat);
   save();
   render();
+
   sendMessage(edited.trim());
 }
 
@@ -960,20 +1049,25 @@ function resetSummary(chat) {
 async function regenerate(index) {
   const chat = currentChat();
   const message = chat.messages[index];
+
   if (generating || message.role !== "assistant") return;
 
   const history = chat.messages.slice(0, index);
+
   generating = true;
   renderChat();
 
   try {
     const answer = await apiChat(chat, history);
+
     message.variants ??= [message.text];
     message.variants.push(answer);
     message.variantIndex = message.variants.length - 1;
     message.text = answer;
+
     chat.messages = chat.messages.slice(0, index + 1);
     save();
+
   } catch (e) {
     alert("Не удалось создать новый вариант ответа.");
   }
@@ -985,10 +1079,16 @@ async function regenerate(index) {
 function switchVariant(index, direction) {
   const chat = currentChat();
   const m = chat.messages[index];
+
   if (!m.variants?.length) return;
-  m.variantIndex = (m.variantIndex + direction + m.variants.length) % m.variants.length;
+
+  m.variantIndex =
+    (m.variantIndex + direction + m.variants.length) % m.variants.length;
+
   m.text = m.variants[m.variantIndex];
+
   chat.messages = chat.messages.slice(0, index + 1);
+
   save();
   render();
 }
@@ -996,16 +1096,24 @@ function switchVariant(index, direction) {
 function branchFrom(index) {
   const chat = currentChat();
   const selected = chat.messages[index];
+
   if (selected.role !== "assistant") return;
 
-  const copied = chat.messages.slice(0, index + 1).map(m => ({...m}));
+  const copied = chat.messages
+    .slice(0, index + 1)
+    .map(m => ({...m}));
+
   const branch = createChat(copied, chat.id);
+
+  // Заметки копируются в новую ветку независимо от сводки.
+  // После создания ветки они редактируются отдельно.
+  branch.notes = chat.notes || "";
 
   if ((chat.summaryThrough || 0) <= index + 1) {
     branch.summary = chat.summary;
     branch.summaryThrough = chat.summaryThrough || 0;
-    branch.notes = chat.notes || "";
   }
+
   save();
   render();
 }
@@ -1019,7 +1127,9 @@ function copyText(text) {
 function renameChat() {
   const chat = currentChat();
   if (!chat) return;
+
   const name = prompt("Название чата:", chat.title);
+
   if (name?.trim()) {
     chat.title = name.trim();
     save();
@@ -1029,13 +1139,19 @@ function renameChat() {
 
 function searchChats() {
   const query = prompt("Поиск по чатам:");
-  if (query === null) return;
+
+  if (query === null || !query.trim()) return;
+
   const q = query.toLowerCase();
   const matches = [];
+
   chats.forEach(c => {
     c.messages.forEach(m => {
       if (m.text.toLowerCase().includes(q)) {
-        matches.push({chat: c, text: m.text});
+        matches.push({
+          chat: c,
+          text: m.text
+        });
       }
     });
   });
@@ -1045,19 +1161,68 @@ function searchChats() {
     return;
   }
 
-  const choice = matches.map((m, i) => `${i + 1}. ${m.chat.title}: ${m.text.slice(0, 80)}`).join("\n\n");
-  const selected = prompt("Найденные сообщения:\n\n" + choice + "\n\nВведи номер:");
+  const choice = matches
+    .map((m, i) =>
+      `${i + 1}. ${m.chat.title}: ${m.text.slice(0, 80)}`
+    )
+    .join("\n\n");
+
+  const selected = prompt(
+    "Найденные сообщения:\n\n" + choice + "\n\nВведи номер:"
+  );
+
   const item = matches[Number(selected) - 1];
+
   if (item) {
     currentChatId = item.chat.id;
     currentPage = "chats";
+    closeNotes();
     render();
   }
 }
 
-$("newChat").onclick = () => createChat();
+/* Notes belong to the currently selected chat only. */
+
+function closeNotes() {
+  $("notesPanel").classList.remove("open");
+}
+
+$("openNotes").onclick = () => {
+  const chat = currentChat();
+  if (!chat) return;
+
+  const panel = $("notesPanel");
+
+  if (panel.classList.contains("open")) {
+    closeNotes();
+    return;
+  }
+
+  $("chatNotesField").value = chat.notes || "";
+  panel.classList.add("open");
+};
+
+$("closeNotes").onclick = closeNotes;
+
+$("chatNotesField").addEventListener("input", () => {
+  const chat = currentChat();
+  if (!chat) return;
+
+  chat.notes = $("chatNotesField").value;
+  save();
+});
+
+/* Main controls */
+
+$("newChat").onclick = () => {
+  closeNotes();
+  createChat();
+};
+
 $("sendButton").onclick = () => sendMessage();
+
 $("renameChat").onclick = renameChat;
+
 $("searchButton").onclick = searchChats;
 
 $("messageInput").addEventListener("keydown", e => {
@@ -1069,27 +1234,37 @@ $("messageInput").addEventListener("keydown", e => {
 
 $("messageInput").addEventListener("input", e => {
   e.target.style.height = "auto";
-  e.target.style.height = Math.min(e.target.scrollHeight, 170) + "px";
+  e.target.style.height =
+    Math.min(e.target.scrollHeight, 170) + "px";
+
   localStorage.setItem("cloud_draft", e.target.value);
 });
 
-$("messageInput").value = localStorage.getItem("cloud_draft") || "";
+$("messageInput").value =
+  localStorage.getItem("cloud_draft") || "";
 
 document.querySelectorAll(".nav button").forEach(button => {
   button.onclick = () => {
+    closeNotes();
     currentPage = button.dataset.page;
     render();
     $("sidebar").classList.remove("open");
   };
 });
 
-$("mobileMenu").onclick = () => $("sidebar").classList.toggle("open");
+$("mobileMenu").onclick = () => {
+  $("sidebar").classList.toggle("open");
+};
+
 $("collapseSidebar").onclick = () => {
   $("sidebar").classList.toggle("open");
 };
 
-if (!chats.length) createChat();
-else {
+/* Start */
+
+if (!chats.length) {
+  createChat();
+} else {
   currentChatId = chats[0].id;
   render();
 }
