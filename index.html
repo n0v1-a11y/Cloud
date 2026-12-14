@@ -1,741 +1,669 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="theme-color" content="#101116">
-
-<title>Cloud — Your AI Space</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#101010">
+<title>cloud.</title>
 
 <style>
-
-:root {
-
-  --bg: #101116;
-
-  --panel: #191b23;
-
-  --panel2: #20232e;
-
-  --text: #f0f1f7;
-
-  --muted: #858a9b;
-
-  --accent: #879bc9;
-
-  --border: #292c37;
-
-}
-
 * { box-sizing: border-box; }
 
 body {
-
   margin: 0;
-
-  background: var(--bg);
-
-  color: var(--text);
-
-  font-family: 'DM Sans', sans-serif;
-
-  min-height: 100vh;
-
+  background: #101010;
+  color: #ededed;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-button { font: inherit; }
+button, input, textarea { font: inherit; }
+
+button {
+  cursor: pointer;
+  color: inherit;
+}
 
 .app {
-
-  max-width: 650px;
-
-  margin: auto;
-
-  padding: 28px 22px 110px;
-
+  display: flex;
+  min-height: 100vh;
 }
 
-header {
-
+.sidebar {
+  width: 230px;
+  background: #151515;
+  border-right: 1px solid #292929;
+  padding: 25px 16px;
   display: flex;
-
-  align-items: center;
-
-  justify-content: space-between;
-
-  margin-bottom: 65px;
-
+  flex-direction: column;
 }
 
 .logo {
-
-  font-family: 'Manrope', sans-serif;
-
-  font-size: 29px;
-
-  font-weight: 800;
-
-  letter-spacing: -1.8px;
-
-}
-
-.logo span { color: var(--accent); }
-
-.icon-btn {
-
-  background: var(--panel);
-
-  border: 1px solid var(--border);
-
-  color: var(--muted);
-
-  border-radius: 14px;
-
-  width: 43px;
-
-  height: 43px;
-
-  font-size: 18px;
-
-  cursor: pointer;
-
-}
-
-.eyebrow {
-
-  color: var(--accent);
-
-  font-size: 10px;
-
-  letter-spacing: 3px;
-
+  font-size: 28px;
   font-weight: 700;
-
-  margin-bottom: 13px;
-
-}
-
-h1 {
-
-  font-family: 'Manrope', sans-serif;
-
-  font-size: 34px;
-
-  line-height: 1.2;
-
   letter-spacing: -1.5px;
-
-  margin: 0 0 10px;
-
+  margin: 0 0 35px 8px;
 }
 
-.subtitle {
-
-  color: var(--muted);
-
-  font-size: 14px;
-
-  margin-bottom: 35px;
-
-}
-
-.section-head {
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: space-between;
-
-  margin-bottom: 15px;
-
-}
-
-.section-head h2 {
-
-  font-size: 15px;
-
-  font-weight: 600;
-
-}
-
-.section-head button {
-
-  color: var(--accent);
-
-  background: none;
-
-  border: none;
-
-  font-size: 12px;
-
-  cursor: pointer;
-
-}
-
-.chats {
-
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 9px;
-
-  margin-bottom: 35px;
-
-}
-
-.chat {
-
-  display: flex;
-
-  align-items: center;
-
-  padding: 17px;
-
-  background: var(--panel);
-
-  border: 1px solid var(--border);
-
-  border-radius: 15px;
-
-  gap: 13px;
-
-}
-
-.chat-icon {
-
-  width: 39px;
-
-  height: 39px;
-
-  border-radius: 12px;
-
-  background: var(--panel2);
-
-  display: grid;
-
-  place-items: center;
-
-  color: var(--accent);
-
-}
-
-.chat-name {
-
-  font-size: 13px;
-
-  font-weight: 600;
-
-}
-
-.chat-info {
-
-  color: var(--muted);
-
-  font-size: 11px;
-
-  margin-top: 4px;
-
-}
-
-.empty {
-
-  padding: 25px;
-
-  text-align: center;
-
-  color: var(--muted);
-
-  background: var(--panel);
-
-  border-radius: 15px;
-
-  font-size: 13px;
-
-}
-
-.menu {
-
-  display: grid;
-
-  grid-template-columns: 1fr 1fr;
-
-  gap: 12px;
-
-}
-
-.menu-card {
-
-  min-height: 125px;
-
-  padding: 19px;
-
-  border: 1px solid var(--border);
-
-  background: var(--panel);
-
-  border-radius: 17px;
-
+.nav button {
+  width: 100%;
   text-align: left;
-
-  color: var(--text);
-
-  cursor: pointer;
-
-  transition: .2s;
-
-}
-
-.menu-card:active { background: var(--panel2); }
-
-.menu-card .symbol {
-
-  color: var(--accent);
-
-  font-size: 22px;
-
-  margin-bottom: 17px;
-
-}
-
-.menu-card strong {
-
-  display: block;
-
-  font-size: 13px;
-
-}
-
-.menu-card small {
-
-  color: var(--muted);
-
-  font-size: 11px;
-
-  display: block;
-
-  margin-top: 5px;
-
-}
-
-nav {
-
-  position: fixed;
-
-  bottom: 0;
-
-  left: 0;
-
-  right: 0;
-
-  background: rgba(16,17,22,.94);
-
-  border-top: 1px solid var(--border);
-
-  display: flex;
-
-  justify-content: center;
-
-  padding: 14px 10px calc(14px + env(safe-area-inset-bottom));
-
-  backdrop-filter: blur(15px);
-
-}
-
-.nav-inner {
-
-  display: flex;
-
-  justify-content: space-around;
-
-  width: 100%;
-
-  max-width: 500px;
-
-}
-
-.nav-item {
-
-  color: var(--muted);
-
-  background: none;
-
-  border: none;
-
-  font-size: 11px;
-
-  cursor: pointer;
-
-}
-
-.nav-item span {
-
-  display: block;
-
-  font-size: 19px;
-
+  padding: 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #999;
   margin-bottom: 5px;
-
 }
 
-.nav-item.active { color: var(--accent); }
-
-.page { display: none; }
-
-.page.active { display: block; }
-
-.page-title {
-
-  margin: 15px 0 25px;
-
+.nav button.active,
+.nav button:hover {
+  background: #262626;
+  color: white;
 }
 
-input, textarea {
+.new-chat {
+  background: #ededed !important;
+  color: #111 !important;
+  margin-bottom: 20px !important;
+  font-weight: 600;
+}
 
+.sidebar-bottom {
+  margin-top: auto;
+  color: #666;
+  font-size: 12px;
+  padding: 10px;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.topbar {
+  height: 65px;
+  border-bottom: 1px solid #292929;
+  display: flex;
+  align-items: center;
+  padding: 0 25px;
+  font-weight: 600;
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 25px;
+}
+
+.chat-area {
+  max-width: 800px;
+  margin: auto;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.messages {
+  flex: 1;
+  padding-bottom: 25px;
+}
+
+.message {
+  padding: 17px 19px;
+  margin-bottom: 14px;
+  border-radius: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message.user {
+  background: #222;
+  margin-left: 12%;
+}
+
+.message.model {
+  background: #191919;
+  border: 1px solid #292929;
+  margin-right: 12%;
+}
+
+.message-label {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 7px;
+}
+
+.welcome {
+  text-align: center;
+  margin: auto;
+  padding: 70px 10px;
+}
+
+.welcome h1 {
+  font-size: 38px;
+  letter-spacing: -2px;
+  margin-bottom: 10px;
+}
+
+.welcome p { color: #777; }
+
+.composer {
+  position: sticky;
+  bottom: 0;
+  background: #101010;
+  padding: 15px 0 20px;
+}
+
+.composer-inner {
+  display: flex;
+  gap: 10px;
+  background: #202020;
+  border: 1px solid #383838;
+  border-radius: 15px;
+  padding: 10px;
+}
+
+.composer textarea {
+  flex: 1;
+  background: transparent;
+  color: white;
+  border: 0;
+  outline: 0;
+  resize: none;
+  min-height: 42px;
+  max-height: 150px;
+  padding: 10px;
+}
+
+.send {
+  background: #ededed;
+  color: #111;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 17px;
+  font-weight: 600;
+}
+
+.send:disabled { opacity: .4; }
+
+.panel {
+  max-width: 750px;
+  margin: 10px auto;
+}
+
+.panel h1 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.panel p { color: #888; }
+
+.field {
+  margin: 25px 0;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #bbb;
+}
+
+.field textarea {
   width: 100%;
-
-  background: var(--panel);
-
-  color: var(--text);
-
-  border: 1px solid var(--border);
-
+  min-height: 160px;
+  background: #191919;
+  color: white;
+  border: 1px solid #333;
   border-radius: 12px;
-
-  padding: 14px;
-
-  font: inherit;
-
-  margin: 9px 0 18px;
-
+  padding: 15px;
+  resize: vertical;
+  outline: none;
 }
 
-.primary {
-
-  background: #8295c1;
-
-  color: #101116;
-
-  border: none;
-
-  border-radius: 12px;
-
-  padding: 13px 18px;
-
-  font-weight: 700;
-
-  cursor: pointer;
-
+.save {
+  background: #ededed;
+  color: #111;
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 20px;
+  font-weight: 600;
 }
 
-@media(min-width:600px) {
-
-  .app { padding-top: 45px; }
-
+.status {
+  color: #888;
+  font-size: 13px;
+  margin-left: 12px;
 }
 
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 25px;
+}
+
+.chat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chat-item button {
+  flex: 1;
+  text-align: left;
+  background: #191919;
+  border: 1px solid #292929;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.chat-item button.selected {
+  border-color: #777;
+}
+
+.delete-chat {
+  background: transparent;
+  border: 0;
+  color: #777;
+  padding: 10px;
+}
+
+.empty { color: #666; padding: 15px; }
+
+@media(max-width: 650px) {
+  .app { flex-direction: column; }
+  .sidebar {
+    width: 100%;
+    padding: 12px;
+    border-right: 0;
+    border-bottom: 1px solid #292929;
+  }
+  .logo {
+    margin: 0 0 10px 5px;
+    font-size: 25px;
+  }
+  .nav {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+  }
+  .nav button {
+    width: auto;
+    white-space: nowrap;
+    padding: 10px 13px;
+  }
+  .sidebar-bottom { display: none; }
+  .main { height: calc(100dvh - 115px); }
+  .topbar { height: 50px; padding: 0 17px; }
+  .content { padding: 15px; }
+  .message.user { margin-left: 5%; }
+  .message.model { margin-right: 5%; }
+  .welcome { padding: 55px 5px; }
+}
 </style>
-
 </head>
 
 <body>
-
 <div class="app">
 
-<header>
-
-  <div class="logo">cloud<span>.</span></div>
-
-  <button class="icon-btn" onclick="showPage('settings')">⚙</button>
-
-</header>
-
-<section id="home" class="page active">
-
-  <div class="eyebrow">YOUR PERSONAL AI SPACE</div>
-
-  <h1>Welcome back.</h1>
-
-  <div class="subtitle">Your worlds are waiting for you.</div>
-
-  <div class="section-head">
-
-    <h2>Recent chats</h2>
-
-    <button onclick="showPage('chats')">VIEW ALL →</button>
-
-  </div>
-
-  <div id="recent" class="chats">
-
-    <div class="empty">Your conversations will appear here.</div>
-
-  </div>
-
-  <div class="section-head">
-
-    <h2>Explore</h2>
-
-  </div>
-
-  <div class="menu">
-
-    <button class="menu-card" onclick="createChat()">
-
-      <div class="symbol">✧</div>
-
-      <strong>New chat</strong>
-
-      <small>Start a conversation</small>
-
-    </button>
-
-    <button class="menu-card" onclick="showPage('chats')">
-
-      <div class="symbol">☷</div>
-
-      <strong>All chats</strong>
-
-      <small>Your conversations</small>
-
-    </button>
-
-    <button class="menu-card" onclick="showPage('lore')">
-
-      <div class="symbol">◇</div>
-
-      <strong>Main lore</strong>
-
-      <small>Your universe</small>
-
-    </button>
-
-    <button class="menu-card" onclick="showPage('settings')">
-
-      <div class="symbol">⚙</div>
-
-      <strong>Settings</strong>
-
-      <small>Customize your AI</small>
-
-    </button>
-
-  </div>
-
-</section>
-
-<section id="chats" class="page">
-
-  <div class="eyebrow">YOUR CONVERSATIONS</div>
-
-  <h1 class="page-title">All chats.</h1>
-
-  <button class="primary" onclick="createChat()">+ New chat</button>
-
-  <div id="allChats" class="chats" style="margin-top:22px">
-
-    <div class="empty">No chats yet.</div>
-
-  </div>
-
-</section>
-
-<section id="lore" class="page">
-
-  <div class="eyebrow">YOUR UNIVERSE</div>
-
-  <h1 class="page-title">Main lore.</h1>
-
-  <p style="color:var(--muted);font-size:13px">
-
-    Your shared world information.
-
-  </p>
-
-  <textarea id="loreText" rows="12" placeholder="Write your universe, characters, history, places and events here..."></textarea>
-
-  <button class="primary" onclick="saveLore()">Save lore</button>
-
-  <p id="loreStatus" style="color:var(--accent);font-size:12px"></p>
-
-</section>
-
-<section id="settings" class="page">
-
-  <div class="eyebrow">PERSONALIZATION</div>
-
-  <h1 class="page-title">Settings.</h1>
-
-  <h3>Global rules</h3>
-
-  <textarea id="rules" rows="7" placeholder="What should your AI always do or never do?"></textarea>
-
-  <h3>AI personality</h3>
-
-  <textarea id="personality" rows="7" placeholder="Describe the AI's character, writing style, tone and behavior..."></textarea>
-
-  <button class="primary" onclick="saveSettings()">Save settings</button>
-
-  <p id="settingsStatus" style="color:var(--accent);font-size:12px"></p>
-
-</section>
+<aside class="sidebar">
+  <div class="logo">cloud.</div>
+
+  <button class="new-chat" id="newChat">+ New chat</button>
+
+  <nav class="nav">
+    <button class="active" data-page="home">Home</button>
+    <button data-page="chats">Chats</button>
+    <button data-page="lore">Lore</button>
+    <button data-page="settings">Settings</button>
+  </nav>
+
+  <div class="sidebar-bottom">your private space.</div>
+</aside>
+
+<main class="main">
+  <header class="topbar" id="pageTitle">Home</header>
+  <section class="content" id="content"></section>
+</main>
 
 </div>
 
-<nav>
-
-  <div class="nav-inner">
-
-    <button class="nav-item active" onclick="showPage('home',this)">
-
-      <span>⌂</span>Home
-
-    </button>
-
-    <button class="nav-item" onclick="showPage('chats',this)">
-
-      <span>☷</span>Chats
-
-    </button>
-
-    <button class="nav-item" onclick="showPage('lore',this)">
-
-      <span>◇</span>Lore
-
-    </button>
-
-    <button class="nav-item" onclick="showPage('settings',this)">
-
-      <span>⚙</span>Settings
-
-    </button>
-
-  </div>
-
-</nav>
-
 <script>
+const API_URL = "https://cloud-api.novikovaasa994.workers.dev/api/chat";
 
-let chats = JSON.parse(localStorage.getItem('cloud_chats') || '[]');
+let chats = JSON.parse(localStorage.getItem("cloud_chats") || "[]");
+let currentChat = null;
+let currentPage = "home";
+let busy = false;
 
-function showPage(id, button) {
-
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-
-  document.getElementById(id).classList.add('active');
-
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-
-  if(button) button.classList.add('active');
-
-  else {
-
-    const index = ['home','chats','lore','settings'].indexOf(id);
-
-    document.querySelectorAll('.nav-item')[index].classList.add('active');
-
-  }
-
-}
-
-function renderChats() {
-
-  const html = chats.length ? chats.slice().reverse().map(c => `
-
-    <div class="chat">
-
-      <div class="chat-icon">✧</div>
-
-      <div>
-
-        <div class="chat-name">${escapeHTML(c.name)}</div>
-
-        <div class="chat-info">${c.branch ? 'Branch' : 'Conversation'}</div>
-
-      </div>
-
-    </div>
-
-  `).join('') : '<div class="empty">Your conversations will appear here.</div>';
-
-  document.getElementById('recent').innerHTML = html;
-
-  document.getElementById('allChats').innerHTML = html;
-
-}
-
-function escapeHTML(s) {
-
-  return String(s).replace(/[&<>"']/g, c => ({
-
-    '&':'&amp;', '<':'&lt;', '>':'&gt;',
-
-    '"':'&quot;', "'":'&#39;'
-
-  }[c]));
-
+function saveChats() {
+  localStorage.setItem("cloud_chats", JSON.stringify(chats));
 }
 
 function createChat() {
-
-  const number = chats.length + 1;
-
-  chats.push({
-
+  const chat = {
     id: Date.now(),
+    title: "New chat",
+    messages: []
+  };
 
-    name: 'Chat ' + String(number).padStart(3,'0'),
+  chats.unshift(chat);
+  currentChat = chat.id;
+  saveChats();
+  showPage("home");
+}
 
-    branch: false
+function getChat() {
+  return chats.find(c => c.id === currentChat);
+}
 
+function showPage(page) {
+  currentPage = page;
+
+  document.querySelectorAll(".nav button").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === page);
   });
 
-  localStorage.setItem('cloud_chats', JSON.stringify(chats));
+  const titles = {
+    home: "Home",
+    chats: "Chats",
+    lore: "Lore",
+    settings: "Settings"
+  };
 
-  renderChats();
+  document.getElementById("pageTitle").textContent = titles[page];
 
-  showPage('chats');
-
+  if (page === "home") renderHome();
+  if (page === "chats") renderChats();
+  if (page === "lore") renderLore();
+  if (page === "settings") renderSettings();
 }
 
-function saveLore() {
+function renderHome() {
+  const content = document.getElementById("content");
 
-  localStorage.setItem('cloud_lore', document.getElementById('loreText').value);
+  content.innerHTML = `
+    <div class="chat-area">
+      <div class="messages" id="messages"></div>
+      <form class="composer" id="composer">
+        <div class="composer-inner">
+          <textarea id="messageInput" placeholder="Message cloud..." rows="1"></textarea>
+          <button class="send" id="sendButton">Send</button>
+        </div>
+      </form>
+    </div>
+  `;
 
-  document.getElementById('loreStatus').textContent = 'Lore saved.';
+  const chat = getChat();
 
+  if (!chat) {
+    document.getElementById("messages").innerHTML = `
+      <div class="welcome">
+        <h1>cloud.</h1>
+        <p>A space for your thoughts and stories.</p>
+      </div>
+    `;
+  } else {
+    renderMessages();
+  }
+
+  document.getElementById("composer").addEventListener("submit", sendMessage);
+
+  document.getElementById("messageInput").addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      document.getElementById("composer").requestSubmit();
+    }
+  });
 }
 
-function saveSettings() {
+function renderMessages() {
+  const chat = getChat();
+  const container = document.getElementById("messages");
 
-  localStorage.setItem('cloud_rules', document.getElementById('rules').value);
+  if (!chat || !container) return;
 
-  localStorage.setItem('cloud_personality', document.getElementById('personality').value);
+  container.innerHTML = "";
 
-  document.getElementById('settingsStatus').textContent = 'Settings saved.';
+  if (chat.messages.length === 0) {
+    container.innerHTML = `
+      <div class="welcome">
+        <h1>cloud.</h1>
+        <p>Where would you like to begin?</p>
+      </div>
+    `;
+    return;
+  }
 
+  chat.messages.forEach(message => {
+    const item = document.createElement("div");
+    item.className = "message " + message.role;
+
+    const label = document.createElement("div");
+    label.className = "message-label";
+    label.textContent = message.role === "user" ? "You" : "Cloud";
+
+    const text = document.createElement("div");
+    text.textContent = message.text;
+
+    item.append(label, text);
+    container.appendChild(item);
+  });
+
+  container.scrollTop = container.scrollHeight;
 }
 
-document.getElementById('loreText').value = localStorage.getItem('cloud_lore') || '';
+async function sendMessage(event) {
+  event.preventDefault();
 
-document.getElementById('rules').value = localStorage.getItem('cloud_rules') || '';
+  if (busy) return;
 
-document.getElementById('personality').value = localStorage.getItem('cloud_personality') || '';
+  const input = document.getElementById("messageInput");
+  const text = input.value.trim();
 
-renderChats();
+  if (!text) return;
 
+  if (!currentChat || !getChat()) createChat();
+
+  const chat = getChat();
+
+  chat.messages.push({ role: "user", text });
+
+  if (chat.messages.length === 1) {
+    chat.title = text.slice(0, 35);
+  }
+
+  saveChats();
+  input.value = "";
+  busy = true;
+
+  const button = document.getElementById("sendButton");
+  button.disabled = true;
+  button.textContent = "...";
+
+  renderMessages();
+
+  const loading = document.createElement("div");
+  loading.className = "message model";
+  loading.textContent = "Cloud is thinking...";
+  document.getElementById("messages").appendChild(loading);
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        messages: chat.messages.map(m => ({
+          role: m.role === "model" ? "model" : "user",
+          text: m.text
+        })),
+        lore: localStorage.getItem("cloud_lore") || "",
+        rules: localStorage.getItem("cloud_rules") || "",
+        personality: localStorage.getItem("cloud_personality") || ""
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Gemini request failed.");
+    }
+
+    if (!data.answer) {
+      throw new Error("Gemini returned an empty response.");
+    }
+
+    chat.messages.push({
+      role: "model",
+      text: data.answer
+    });
+
+    saveChats();
+
+  } catch (error) {
+    chat.messages.push({
+      role: "model",
+      text: "Error: " + error.message
+    });
+    saveChats();
+  }
+
+  busy = false;
+  renderHome();
+}
+
+function renderChats() {
+  const content = document.getElementById("content");
+
+  content.innerHTML = `
+    <div class="panel">
+      <h1>Your chats</h1>
+      <p>All your conversations in one place.</p>
+      <div class="chat-list" id="chatList"></div>
+    </div>
+  `;
+
+  const list = document.getElementById("chatList");
+
+  if (chats.length === 0) {
+    list.innerHTML = '<div class="empty">No chats yet.</div>';
+    return;
+  }
+
+  chats.forEach(chat => {
+    const row = document.createElement("div");
+    row.className = "chat-item";
+
+    const open = document.createElement("button");
+    open.textContent = chat.title;
+    open.className = chat.id === currentChat ? "selected" : "";
+    open.onclick = () => {
+      currentChat = chat.id;
+      showPage("home");
+    };
+
+    const remove = document.createElement("button");
+    remove.className = "delete-chat";
+    remove.textContent = "×";
+    remove.onclick = () => {
+      if (!confirm("Delete this chat?")) return;
+      chats = chats.filter(c => c.id !== chat.id);
+      if (currentChat === chat.id) currentChat = null;
+      saveChats();
+      renderChats();
+    };
+
+    row.append(open, remove);
+    list.appendChild(row);
+  });
+}
+
+function renderLore() {
+  document.getElementById("content").innerHTML = `
+    <div class="panel">
+      <h1>Lore</h1>
+      <p>Your shared world, characters and background information.</p>
+
+      <div class="field">
+        <label for="loreText">Main lore</label>
+        <textarea id="loreText" placeholder="Describe your world, characters, history, places..."></textarea>
+      </div>
+
+      <button class="save" id="saveLore">Save lore</button>
+      <span class="status" id="loreStatus"></span>
+    </div>
+  `;
+
+  document.getElementById("loreText").value =
+    localStorage.getItem("cloud_lore") || "";
+
+  document.getElementById("saveLore").onclick = () => {
+    localStorage.setItem(
+      "cloud_lore",
+      document.getElementById("loreText").value
+    );
+    document.getElementById("loreStatus").textContent = "Saved.";
+  };
+}
+
+function renderSettings() {
+  document.getElementById("content").innerHTML = `
+    <div class="panel">
+      <h1>Settings</h1>
+      <p>Choose how Cloud behaves.</p>
+
+      <div class="field">
+        <label for="personality">AI personality</label>
+        <textarea id="personality" placeholder="Describe the personality, voice and behavior of your AI..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="rules">Global rules</label>
+        <textarea id="rules" placeholder="Rules that Cloud should follow in every conversation..."></textarea>
+      </div>
+
+      <button class="save" id="saveSettings">Save settings</button>
+      <span class="status" id="settingsStatus"></span>
+    </div>
+  `;
+
+  document.getElementById("personality").value =
+    localStorage.getItem("cloud_personality") || "";
+
+  document.getElementById("rules").value =
+    localStorage.getItem("cloud_rules") || "";
+
+  document.getElementById("saveSettings").onclick = () => {
+    localStorage.setItem(
+      "cloud_personality",
+      document.getElementById("personality").value
+    );
+
+    localStorage.setItem(
+      "cloud_rules",
+      document.getElementById("rules").value
+    );
+
+    document.getElementById("settingsStatus").textContent = "Saved.";
+  };
+}
+
+document.querySelectorAll(".nav button").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
+});
+
+document.getElementById("newChat").addEventListener("click", createChat);
+
+if (chats.length > 0) {
+  currentChat = chats[0].id;
+}
+
+showPage("home");
 </script>
-
 </body>
-
 </html>
